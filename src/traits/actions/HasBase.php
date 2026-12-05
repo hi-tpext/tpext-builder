@@ -105,7 +105,8 @@ trait HasBase
         $res = 0;
 
         if ($id) {
-            $res = $this->dataModel->allowField(true)->isUpdate(true, [$this->getPk() => $id])->where($this->dateScope)->save($data);
+            $where = [$this->getPk(), '=', $id] + $this->dateScope;
+            $res = $this->dataModel->allowField(true)->isUpdate(true, $where)->save($data);
         } else {
             $res = $this->dataModel->allowField(true)->isUpdate(false)->save($data);
         }
